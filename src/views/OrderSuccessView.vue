@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { getOrder } from '@/api/orders'
 import { formatMoney } from '@/utils/money'
+import { ORDER_STATUS } from '@/utils/orderStatus'
 
 const route = useRoute()
 
@@ -12,15 +13,7 @@ const error = ref('')
 // Handed over by the checkout page. Empty if someone opens this link directly.
 const { email, address } = window.history.state
 
-// What to say for each order status
-const MESSAGES = {
-  CONFIRMED: { title: 'Thank you for your order!' },
-  PAID: { title: 'Payment received', text: 'We are confirming your order now.' },
-  PENDING: { title: 'Payment not finished', text: 'This order has not been paid yet.' },
-  PAYMENT_FAILED: { title: 'Payment declined', text: 'You were not charged for this order.' },
-  REFUNDED: { title: 'Order refunded', text: 'This item went out of stock, so we refunded your payment.' },
-}
-const message = computed(() => MESSAGES[order.value.status])
+const message = computed(() => ORDER_STATUS[order.value.status])
 const confirmed = computed(() => order.value.status === 'CONFIRMED')
 
 onMounted(async () => {
@@ -67,15 +60,18 @@ onMounted(async () => {
         </div>
       </div>
 
+      <RouterLink
+        :to="{ name: 'order-detail', params: { orderNumber: order.orderNumber } }"
+        class="button primary view-order"
+      >
+        View order
+      </RouterLink>
       <RouterLink :to="{ name: 'checkout' }" class="button">Continue shopping</RouterLink>
     </section>
   </main>
 </template>
 
 <style scoped>
-.narrow {
-  max-width: 600px;
-}
 .success {
   padding: 40px 32px 32px;
   text-align: center;
@@ -119,6 +115,9 @@ onMounted(async () => {
 }
 .strong {
   font-weight: 600;
+}
+.view-order {
+  margin-bottom: 12px;
 }
 .address {
   margin-top: 16px;

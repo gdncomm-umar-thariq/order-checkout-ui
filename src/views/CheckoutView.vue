@@ -2,6 +2,7 @@
 import { computed, nextTick, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { createOrder, payOrder } from '@/api/orders'
+import ProductImage from '@/components/ProductImage.vue'
 import { clearAttempt, keyFor, loadAttempt } from '@/utils/checkoutAttempt'
 import { FIELDS, backendMessage, clean, validate } from '@/utils/deliveryDetails'
 import { formatMoney } from '@/utils/money'
@@ -184,11 +185,7 @@ function handleError(error) {
 
         <!-- Product and quantity -->
         <section class="card product">
-          <svg class="product-image" viewBox="0 0 88 112" aria-hidden="true">
-            <rect width="88" height="112" rx="8" fill="#e4eefa" />
-            <rect x="26" y="16" width="36" height="80" rx="6" fill="#fff" stroke="#2474d6" stroke-width="2" />
-            <path d="M39 89h10" stroke="#2474d6" stroke-width="2" stroke-linecap="round" />
-          </svg>
+          <ProductImage />
           <div class="product-info">
             <h2>{{ product.name }}</h2>
             <p class="muted">Sold by {{ product.merchantName }}</p>
@@ -325,11 +322,6 @@ function handleError(error) {
   flex-wrap: wrap;
   gap: 20px;
 }
-.product-image {
-  flex: none;
-  width: 88px;
-  height: 112px;
-}
 .product-info {
   flex: 1 1 140px;
 }
@@ -392,27 +384,6 @@ function handleError(error) {
   width: 20px;
   height: 20px;
   accent-color: var(--accent);
-}
-
-.amounts {
-  margin: 16px 0 0;
-}
-.amounts div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0;
-}
-.amounts dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-.amounts .total {
-  margin-top: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-size: 18px;
-  font-weight: 600;
 }
 
 @media (max-width: 800px) {

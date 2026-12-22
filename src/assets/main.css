@@ -51,6 +51,9 @@ button {
   margin: 0 auto;
   padding: 32px 20px 64px;
 }
+.page.narrow {
+  max-width: 600px;
+}
 .card {
   padding: 20px;
   border: 1px solid var(--border);
@@ -58,6 +61,28 @@ button {
 }
 .muted {
   color: var(--muted);
+}
+
+/* Payment details list, used on the checkout and order pages */
+.amounts {
+  margin: 16px 0 0;
+}
+.amounts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.amounts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.amounts .total {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .button {
