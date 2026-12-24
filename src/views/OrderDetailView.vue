@@ -38,7 +38,7 @@ onMounted(async () => {
       <section class="card">
         <div class="top">
           <h2>Order ID: {{ order.orderNumber }}</h2>
-          <strong :class="status.tone">{{ status.label }}</strong>
+          <strong class="status" :class="status.tone">{{ status.label }}</strong>
         </div>
         <p class="muted">Placed on {{ placedOn }}</p>
         <p v-if="status.text" class="status-text">{{ status.text }}</p>
@@ -82,15 +82,6 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 4px 16px;
   margin-bottom: 4px;
-}
-.good {
-  color: #1b7a35;
-}
-.waiting {
-  color: #9a5b00;
-}
-.bad {
-  color: var(--danger);
 }
 .status-text {
   margin-top: 8px;

@@ -4,7 +4,10 @@ import { logout, session } from '@/utils/session'
 
 <template>
   <header class="site-header">
-    <RouterLink :to="{ name: 'checkout' }">Checkout</RouterLink>
+    <nav>
+      <RouterLink :to="{ name: 'checkout' }">Checkout</RouterLink>
+      <RouterLink v-if="session" :to="{ name: 'order-history' }">My orders</RouterLink>
+    </nav>
     <div v-if="session" class="user">
       <span>Hi, {{ session.name }}</span>
       <button type="button" @click="logout">Log out</button>
@@ -26,6 +29,11 @@ import { logout, session } from '@/utils/session'
   min-height: 60px;
   margin: 0 auto;
   padding: 0 20px;
+}
+nav {
+  display: flex;
+  flex: none;
+  gap: 20px;
 }
 .user {
   display: flex;

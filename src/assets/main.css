@@ -63,6 +63,17 @@ button {
   color: var(--muted);
 }
 
+/* Order status colours, used on the order pages */
+.status.good {
+  color: #1b7a35;
+}
+.status.waiting {
+  color: #9a5b00;
+}
+.status.bad {
+  color: var(--danger);
+}
+
 /* Form fields, used on the checkout and login pages */
 .field label {
   display: block;

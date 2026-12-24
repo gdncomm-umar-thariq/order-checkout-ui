@@ -1,8 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { login } from '@/api/auth'
 
+const route = useRoute()
 const router = useRouter()
 
 const email = ref('')
@@ -21,7 +22,9 @@ async function submit() {
   error.value = ''
   try {
     await login(email.value.trim(), password.value)
-    router.push({ name: 'checkout' })
+    // Go back to the page that asked for login. Only our own pages, never another website
+    const target = String(route.query.redirect ?? '')
+    router.push(/^\/(?![/\\])/.test(target) ? target : { name: 'checkout' })
   } catch (e) {
     if (!e.status) error.value = "We can't reach the server. Please try again."
     // 400 = not a real email address, 401 = wrong email or password

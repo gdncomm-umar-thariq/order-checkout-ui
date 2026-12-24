@@ -1,16 +1,34 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { session } from '@/utils/session'
 import CheckoutView from '@/views/CheckoutView.vue'
 import LoginView from '@/views/LoginView.vue'
 import OrderDetailView from '@/views/OrderDetailView.vue'
+import OrderHistoryView from '@/views/OrderHistoryView.vue'
 import OrderSuccessView from '@/views/OrderSuccessView.vue'
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', redirect: '/checkout' },
     { path: '/checkout', name: 'checkout', component: CheckoutView },
     { path: '/login', name: 'login', component: LoginView },
+    {
+      path: '/orders',
+      name: 'order-history',
+      component: OrderHistoryView,
+      meta: { loginRequired: true },
+    },
     { path: '/orders/:orderNumber', name: 'order-detail', component: OrderDetailView },
     { path: '/orders/:orderNumber/success', name: 'order-success', component: OrderSuccessView },
   ],
 })
+
+// Runs before every page change. A guest who opens a login-only page goes to the login page,
+// and "redirect" remembers where they wanted to go.
+router.beforeEach((to) => {
+  if (to.meta.loginRequired && !session.value) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+})
+
+export default router

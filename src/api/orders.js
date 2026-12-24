@@ -29,3 +29,8 @@ export function payOrder(orderNumber, simulateFailure = false) {
 export function getOrder(orderNumber) {
   return request(`${BASE_URL}/${encodeURIComponent(orderNumber)}`)
 }
+
+/** Order history: the logged-in user's orders, newest first. The token says whose they are. */
+export function getMyOrders() {
+  return request(`${BASE_URL}/me`, { token: session.value?.token })
+}
