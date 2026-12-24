@@ -74,7 +74,7 @@ button {
   color: var(--danger);
 }
 
-/* Form fields, used on the checkout and login pages */
+/* Form fields, used on the checkout, login and sign-up pages */
 .field label {
   display: block;
   margin-bottom: 4px;
@@ -89,6 +89,27 @@ button {
 }
 .field input[aria-invalid='true'] {
   border-color: var(--danger);
+}
+.error {
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* Login and sign-up pages */
+.form-page {
+  max-width: 440px;
+}
+.form-page form {
+  display: grid;
+  gap: 16px;
+}
+.below-form {
+  margin-top: 20px;
+  text-align: center;
+}
+.below-form a {
+  color: var(--accent-dark);
 }
 
 /* Payment details list, used on the checkout and order pages */

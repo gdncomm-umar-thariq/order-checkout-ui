@@ -12,7 +12,7 @@ export const FIELDS = [
   { key: 'shipPincode', label: 'Pincode', inputmode: 'numeric', autocomplete: 'postal-code' },
 ]
 
-const FORMATS = {
+export const FORMATS = {
   customerEmail: { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email, like name@example.com' },
   customerPhone: { pattern: /^\+?[0-9]{10,15}$/, message: 'Enter a phone number with 10 to 15 digits' },
   shipPincode: { pattern: /^[0-9]{6}$/, message: 'Enter a 6-digit pincode' },

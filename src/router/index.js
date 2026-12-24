@@ -5,6 +5,7 @@ import LoginView from '@/views/LoginView.vue'
 import OrderDetailView from '@/views/OrderDetailView.vue'
 import OrderHistoryView from '@/views/OrderHistoryView.vue'
 import OrderSuccessView from '@/views/OrderSuccessView.vue'
+import SignUpView from '@/views/SignUpView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -12,6 +13,7 @@ const router = createRouter({
     { path: '/', redirect: '/checkout' },
     { path: '/checkout', name: 'checkout', component: CheckoutView },
     { path: '/login', name: 'login', component: LoginView },
+    { path: '/signup', name: 'sign-up', component: SignUpView },
     {
       path: '/orders',
       name: 'order-history',

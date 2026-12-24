@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { login } from '@/api/auth'
+import { afterLogin } from '@/utils/redirect'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,9 +23,7 @@ async function submit() {
   error.value = ''
   try {
     await login(email.value.trim(), password.value)
-    // Go back to the page that asked for login. Only our own pages, never another website
-    const target = String(route.query.redirect ?? '')
-    router.push(/^\/(?![/\\])/.test(target) ? target : { name: 'checkout' })
+    router.push(afterLogin(route))
   } catch (e) {
     if (!e.status) error.value = "We can't reach the server. Please try again."
     // 400 = not a real email address, 401 = wrong email or password
@@ -37,7 +36,7 @@ async function submit() {
 </script>
 
 <template>
-  <main class="page login">
+  <main class="page form-page">
     <h1>Log in</h1>
     <form class="card" novalidate @submit.prevent="submit">
       <p v-if="error" class="alert" role="alert">{{ error }}</p>
@@ -55,25 +54,9 @@ async function submit() {
         {{ loading ? 'Logging in…' : 'Log in' }}
       </button>
     </form>
-    <p class="guest">
-      No account? <RouterLink :to="{ name: 'checkout' }">Check out as a guest</RouterLink>
+    <p class="below-form">
+      No account? <RouterLink :to="{ name: 'sign-up', query: route.query }">Sign up</RouterLink> or
+      <RouterLink :to="{ name: 'checkout' }">check out as a guest</RouterLink>
     </p>
   </main>
 </template>
-
-<style scoped>
-.login {
-  max-width: 440px;
-}
-form {
-  display: grid;
-  gap: 16px;
-}
-.guest {
-  margin-top: 20px;
-  text-align: center;
-}
-.guest a {
-  color: var(--accent-dark);
-}
-</style>

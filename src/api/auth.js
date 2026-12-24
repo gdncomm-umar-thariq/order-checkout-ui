@@ -4,6 +4,14 @@ import { request } from './http'
 
 const BASE_URL = 'http://localhost:8082/api'
 
+/** Creates an account. Throws status 409 if the email is already taken. */
+export function register({ fullName, email, password }) {
+  return request(`${BASE_URL}/auth/register`, {
+    method: 'POST',
+    body: { fullName, email, password },
+  })
+}
+
 /** Logs in, asks who the user is, and remembers both. */
 export async function login(email, password) {
   const { accessToken, expiresIn } = await request(`${BASE_URL}/auth/login`, {

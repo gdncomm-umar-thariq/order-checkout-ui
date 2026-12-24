@@ -266,12 +266,6 @@ function handleError(error) {
   gap: 16px;
   margin: 16px 0 20px;
 }
-.error {
-  margin-top: 4px;
-  color: var(--danger);
-  font-size: 14px;
-}
-
 .saved {
   display: flex;
   justify-content: space-between;
