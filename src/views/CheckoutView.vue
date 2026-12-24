@@ -118,6 +118,8 @@ function handleError(error) {
       else pageError.value = `${key} ${message}`
     }
     if (Object.keys(fieldErrors).length > 0) showFieldErrors(fieldErrors)
+  } else if (error.status === 401) {
+    pageError.value = 'Your login has expired. Log in again, or press Pay to order as a guest.'
   } else if (error.status === 409) {
     // This order already failed earlier: the next click makes a new one
     clearAttempt()
@@ -263,21 +265,6 @@ function handleError(error) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 16px 0 20px;
-}
-.field label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 14px;
-}
-.field input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--field-border);
-  border-radius: 8px;
-  background: #fff;
-}
-.field input[aria-invalid='true'] {
-  border-color: var(--danger);
 }
 .error {
   margin-top: 4px;

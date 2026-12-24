@@ -49,7 +49,7 @@ button {
 .page {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 16px 20px 64px;
 }
 .page.narrow {
   max-width: 600px;
@@ -61,6 +61,23 @@ button {
 }
 .muted {
   color: var(--muted);
+}
+
+/* Form fields, used on the checkout and login pages */
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: #fff;
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
 }
 
 /* Payment details list, used on the checkout and order pages */
