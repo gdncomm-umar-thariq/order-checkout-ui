@@ -1,13 +1,12 @@
 <script setup>
-import { computed, nextTick, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { createOrder, payOrder } from '@/api/orders'
 import ProductImage from '@/components/ProductImage.vue'
+import QuantityStepper from '@/components/QuantityStepper.vue'
 import { clearAttempt, keyFor, loadAttempt } from '@/utils/checkoutAttempt'
 import { FIELDS, backendMessage, clean, validate } from '@/utils/deliveryDetails'
 import { formatMoney } from '@/utils/money'
-
-const MAX_QUANTITY = 10
 
 const route = useRoute()
 const router = useRouter()
@@ -32,7 +31,10 @@ const paymentMethod = ref('VIRTUAL_ACCOUNT')
 // If the page was refreshed in the middle of paying, fill the form again
 const lastOrder = loadAttempt()?.order
 
-const quantity = ref(lastOrder?.quantity ?? 1)
+// The cart sends the quantity in the URL. Changing it here updates the URL, so a refresh keeps it
+const quantity = ref(quantityFrom(route.query.quantity) ?? lastOrder?.quantity ?? 1)
+watch(quantity, (now) => router.replace({ query: { ...route.query, quantity: now } }))
+
 const details = reactive(Object.fromEntries(FIELDS.map((f) => [f.key, lastOrder?.[f.key] ?? ''])))
 
 const editing = ref(!lastOrder) // true = show the form, false = show the saved card
@@ -48,6 +50,11 @@ const addressText = computed(() =>
     .filter(Boolean)
     .join(', '),
 )
+
+/** "4" -> 4. Anything that isn't a whole number from 1 to 10 -> undefined. */
+function quantityFrom(text) {
+  return /^([1-9]|10)$/.test(text) ? Number(text) : undefined
+}
 
 /** Opens the form and puts the cursor in the first bad field. */
 async function showFieldErrors(fieldErrors) {
@@ -193,25 +200,7 @@ function handleError(error) {
             <p class="muted">Sold by {{ product.merchantName }}</p>
             <p>{{ formatMoney(product.unitPrice) }} each</p>
           </div>
-          <div class="stepper" role="group" aria-label="Quantity">
-            <button
-              type="button"
-              aria-label="Decrease quantity"
-              :disabled="paying || quantity <= 1"
-              @click="quantity--"
-            >
-              −
-            </button>
-            <span aria-live="polite">{{ quantity }}</span>
-            <button
-              type="button"
-              aria-label="Increase quantity"
-              :disabled="paying || quantity >= MAX_QUANTITY"
-              @click="quantity++"
-            >
-              +
-            </button>
-          </div>
+          <QuantityStepper v-model="quantity" :disabled="paying" class="quantity" />
         </section>
       </div>
 
@@ -309,30 +298,9 @@ function handleError(error) {
 .product-info p {
   margin-top: 6px;
 }
-.stepper {
-  display: flex;
-  align-items: center;
+.quantity {
   align-self: flex-end;
   margin-left: auto;
-  border: 1px solid var(--field-border);
-  border-radius: 8px;
-}
-.stepper button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  font-size: 20px;
-  cursor: pointer;
-}
-.stepper button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-.stepper span {
-  min-width: 28px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
 .methods {

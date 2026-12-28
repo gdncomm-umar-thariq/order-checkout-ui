@@ -6,6 +6,7 @@ import { logout, session } from '@/utils/session'
   <header class="site-header">
     <nav>
       <RouterLink :to="{ name: 'checkout' }">Checkout</RouterLink>
+      <RouterLink :to="{ name: 'cart' }">Cart</RouterLink>
       <RouterLink v-if="session" :to="{ name: 'order-history' }">My orders</RouterLink>
     </nav>
     <div v-if="session" class="user">
@@ -22,9 +23,10 @@ import { logout, session } from '@/utils/session'
 <style scoped>
 .site-header {
   display: flex;
+  flex-wrap: wrap; /* two lines on a phone */
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
   max-width: 1040px;
   min-height: 60px;
   margin: 0 auto;
