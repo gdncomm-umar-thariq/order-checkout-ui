@@ -12,12 +12,29 @@ export function register({ fullName, email, password }) {
   })
 }
 
-/** Logs in, asks who the user is, and remembers both. */
+/** Logs in with email and password. */
 export async function login(email, password) {
-  const { accessToken, expiresIn } = await request(`${BASE_URL}/auth/login`, {
+  const answer = await request(`${BASE_URL}/auth/login`, {
     method: 'POST',
     body: { email, password },
   })
+  await startSession(answer)
+}
+
+/**
+ * Logs in with Google's token. Creates the account the first time.
+ * Throws status 409 if the email already has a password account.
+ */
+export async function loginWithGoogle(credential) {
+  const answer = await request(`${BASE_URL}/auth/google`, {
+    method: 'POST',
+    body: { credential },
+  })
+  await startSession(answer)
+}
+
+/** Both logins give the same answer: our own token. Ask who the user is, and remember both. */
+async function startSession({ accessToken, expiresIn }) {
   const user = await request(`${BASE_URL}/users/me`, { token: accessToken })
 
   saveSession({

@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { login } from '@/api/auth'
+import GoogleSignIn from '@/components/GoogleSignIn.vue'
 import { afterLogin } from '@/utils/redirect'
 
 const route = useRoute()
@@ -54,6 +55,7 @@ async function submit() {
         {{ loading ? 'Logging in…' : 'Log in' }}
       </button>
     </form>
+    <GoogleSignIn />
     <p class="below-form">
       No account? <RouterLink :to="{ name: 'sign-up', query: route.query }">Sign up</RouterLink> or
       <RouterLink :to="{ name: 'checkout' }">check out as a guest</RouterLink>

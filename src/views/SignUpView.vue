@@ -2,6 +2,7 @@
 import { nextTick, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { login, register } from '@/api/auth'
+import GoogleSignIn from '@/components/GoogleSignIn.vue'
 import { FORMATS } from '@/utils/deliveryDetails'
 import { afterLogin } from '@/utils/redirect'
 
@@ -90,6 +91,7 @@ async function submit() {
         {{ loading ? 'Creating your account…' : 'Sign up' }}
       </button>
     </form>
+    <GoogleSignIn />
     <p class="below-form">
       Already have an account?
       <RouterLink :to="{ name: 'login', query: route.query }">Log in</RouterLink>
