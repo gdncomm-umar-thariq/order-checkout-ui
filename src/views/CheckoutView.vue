@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { removeCartItem } from '@/api/cart'
 import { createOrder, payOrder } from '@/api/orders'
 import ProductImage from '@/components/ProductImage.vue'
 import QuantityStepper from '@/components/QuantityStepper.vue'
@@ -103,6 +104,8 @@ async function pay() {
       return
     }
 
+    if (paid.status === 'CONFIRMED') removeFromCart()
+
     await router.push({
       name: 'order-success',
       params: { orderNumber: paid.orderNumber },
@@ -114,6 +117,15 @@ async function pay() {
   } finally {
     paying.value = false
   }
+}
+
+/**
+ * Bought from the cart: take the item out. Does nothing if checkout was opened another way.
+ * We don't wait for it: the order is already placed, so a problem here must not show as an error.
+ */
+function removeFromCart() {
+  const id = route.query.cartItemId
+  if (/^\d+$/.test(id)) removeCartItem(id).catch(() => {})
 }
 
 function handleError(error) {

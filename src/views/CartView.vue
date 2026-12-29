@@ -96,7 +96,12 @@ watch(session, load, { immediate: true })
           <RouterLink
             :to="{
               name: 'checkout',
-              query: { productId: item.productId, merchantId: item.merchantId, quantity: item.quantity },
+              query: {
+                productId: item.productId,
+                merchantId: item.merchantId,
+                quantity: item.quantity,
+                cartItemId: item.id, // checkout removes it from the cart once it is bought
+              },
             }"
             class="button primary buy"
           >
